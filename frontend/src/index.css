@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+    --primary: 221 78% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 97%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 0 0% 97%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 0 0% 97%;
+    --accent-foreground: 0 0% 10%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 91%;
+    --input: 0 0% 91%;
+    --ring: 221 78% 54%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-color: #F8F8F6;
+  }
+}
+
+@layer utilities {
+  /* Classic card */
+  .notion-card {
+    @apply bg-white rounded-xl border border-[#EBEBEB] p-6;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Hoverable card */
+  .pro-card {
+    @apply bg-white rounded-xl border border-[#EBEBEB] p-6 transition-all duration-200;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+  .pro-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #DEDEDE;
+    transform: translateY(-1px);
+  }
+
+  /* Graph paper background — quadretti stile foglio scolastico */
+  .graph-paper {
+    background-color: #F8F8F6;
+    background-image:
+      /* linee forti ogni 5 celle (120px) */
+      linear-gradient(rgba(45, 107, 228, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 107, 228, 0.07) 1px, transparent 1px),
+      /* linee leggere ogni cella (24px) */
+      linear-gradient(rgba(45, 107, 228, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45, 107, 228, 0.035) 1px, transparent 1px);
+    background-size:
+      120px 120px,
+      120px 120px,
+      24px 24px,
+      24px 24px;
+    background-position:
+      -1px -1px,
+      -1px -1px,
+      -1px -1px,
+      -1px -1px;
+  }
+}
